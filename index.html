@@ -89,6 +89,7 @@ textarea{min-height:80px;resize:vertical}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px}
 .agree input{width:auto;margin-top:4px}
 #ok{display:none;background:#e3f4df;border-radius:10px;padding:12px 14px;color:#245a2a}
+#err{display:none;background:#fde8e8;border-radius:10px;padding:12px 14px;color:#8a1f1f}
 footer{background:var(--ink);color:#b9cfcb;padding:30px 0;font-size:13px}
 footer p{margin:6px 0}
 /* улучшения */
@@ -295,6 +296,7 @@ details p{margin:10px 0 0;color:var(--mut);font-size:15px}
         <p class="note">Часы работы уточняйте по телефону.</p>
       </div>
       <form id="form">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><!-- ловушка для спам-роботов: человек её не видит -->
         <div><label for="n">Ваше имя</label><input id="n" name="name" required></div>
         <div><label for="p">Телефон</label><input id="p" name="phone" type="tel" required></div>
         <div><label for="b">Филиал</label><select id="b" name="branch"><option>Кинель</option><option>Самара</option></select></div>
@@ -302,7 +304,8 @@ details p{margin:10px 0 0;color:var(--mut);font-size:15px}
         <div><label for="c">Комментарий</label><textarea id="c" name="comment"></textarea></div>
         <label class="agree"><input type="checkbox" required> Согласен на обработку персональных данных (текст согласия подставит клиника)</label>
         <button class="btn" type="submit">Отправить заявку</button>
-        <div id="ok">Спасибо! Это концепт сайта, заявка пока никуда не отправляется.</div>
+        <div id="ok">Спасибо! Заявка отправлена. Это концепт сайта: заявки приходят в тестовый чат разработчика.</div>
+        <div id="err">Не получилось отправить заявку. Позвоните нам: +7 (905) 018-14-12 или +7 (908) 404-88-44.</div>
       </form>
     </div>
   </section>
@@ -318,12 +321,21 @@ details p{margin:10px 0 0;color:var(--mut);font-size:15px}
 <div class="callbar"><a class="btn" href="tel:+79050181412">Звонок: Кинель</a><a class="btn alt" href="tel:+79084048844">Звонок: Самара</a></div>
 
 <script>
-// Пока форма только показывает сообщение. Позже подключим отправку заявок в Telegram-бот.
-document.getElementById('form').addEventListener('submit',function(e){
+// Адрес посредника на Cloudflare: он пересылает заявки в Telegram. Если у тебя другой адрес, поменяй здесь
+const FORM_URL='https://zubastik-form.mmelnikov200721.workers.dev';
+document.getElementById('form').addEventListener('submit',async function(e){
   e.preventDefault();
-  document.getElementById('ok').style.display='block';
-  this.reset();
-  goal('lead');
+  const f=this,btn=f.querySelector('button[type=submit]'),ok=document.getElementById('ok'),er=document.getElementById('err');
+  ok.style.display='none';er.style.display='none';
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Отправляем…';
+  const d=Object.fromEntries(new FormData(f));
+  try{
+    const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:d.name,phone:d.phone,branch:d.branch,who:d.who,comment:d.comment,website:d.website})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    ok.style.display='block';f.reset();goal('lead');
+  }catch(err){er.style.display='block';}
+  btn.disabled=false;btn.textContent=label;
 });
 // Цели для Яндекс Метрики. Чтобы включить: вставь код счётчика в <head> и задай window.YM_ID=номер счётчика
 function goal(n){try{if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',n);}catch(e){}}
