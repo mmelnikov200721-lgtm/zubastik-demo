@@ -13,6 +13,20 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2346a83c'/%3E%3Ccircle cx='34' cy='40' r='9' fill='white'/%3E%3Ccircle cx='66' cy='40' r='9' fill='white'/%3E%3Ccircle cx='36' cy='42' r='4' fill='%231d2f2e'/%3E%3Ccircle cx='64' cy='42' r='4' fill='%231d2f2e'/%3E%3Cpath d='M22 60Q50 88 78 60Z' fill='%23b83a56'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Зубастик","telephone":"+79050181412","sameAs":["https://vk.ru/zubastik_32"],"address":[{"@type":"PostalAddress","streetAddress":"Ново-Вокзальный тупик, 12","addressLocality":"Самара"},{"@type":"PostalAddress","streetAddress":"Транзитная ул., 1В","addressLocality":"посёлок Елшняги"}]}</script>
 <script>document.documentElement.classList.add('js')</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115096132', 'ym');
+
+    ym(115096132, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115096132" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter --><!-- МЕТРИКА: вставь сюда код счётчика из Яндекс Метрики, а в строке ниже замени 0 на номер счётчика -->
+<script>window.YM_ID=115096132</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><!-- проверка «я не робот» от Cloudflare -->
 <style>
 /* Цвета: меняются здесь */
@@ -304,7 +318,7 @@ details p{margin:10px 0 0;color:var(--mut);font-size:15px}
         <div><label for="w">Кто пойдёт на приём</label><select id="w" name="who"><option>Ребёнок</option><option>Взрослый</option></select></div>
         <div><label for="c">Комментарий</label><textarea id="c" name="comment"></textarea></div>
         <label class="agree"><input type="checkbox" required> Согласен на обработку персональных данных (текст согласия подставит клиника)</label>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGwXClYeKTV_EH_n"></div><!-- сюда вставь публичный sitekey из Cloudflare Turnstile -->
+        <div class="cf-turnstile" data-sitekey="ВАШ_SITEKEY"></div><!-- сюда вставь публичный sitekey из Cloudflare Turnstile -->
         <button class="btn" type="submit">Отправить заявку</button>
         <div id="ok">Спасибо! Заявка отправлена. Это концепт сайта: заявки приходят в тестовый чат разработчика.</div>
         <div id="err">Не получилось отправить заявку. Позвоните нам: +7 (905) 018-14-12 или +7 (908) 404-88-44.</div>
@@ -343,6 +357,9 @@ document.getElementById('form').addEventListener('submit',async function(e){
 // Цели для Яндекс Метрики. Чтобы включить: вставь код счётчика в <head> и задай window.YM_ID=номер счётчика
 function goal(n){try{if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',n);}catch(e){}}
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>goal('call')));
+document.querySelectorAll('.act.go').forEach(a=>a.addEventListener('click',()=>goal('route')));
+document.querySelectorAll('.msg .wa').forEach(a=>a.addEventListener('click',()=>goal('whatsapp')));
+document.querySelectorAll('.msg .vk').forEach(a=>a.addEventListener('click',()=>goal('vk')));
 // Плавное появление блоков при прокрутке
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}}),{threshold:.12});
 document.querySelectorAll('.card,.step,details,h2,.rating,table').forEach(e=>{e.classList.add('rv');io.observe(e);});
