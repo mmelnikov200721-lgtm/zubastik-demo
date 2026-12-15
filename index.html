@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2346a83c'/%3E%3Ccircle cx='34' cy='40' r='9' fill='white'/%3E%3Ccircle cx='66' cy='40' r='9' fill='white'/%3E%3Ccircle cx='36' cy='42' r='4' fill='%231d2f2e'/%3E%3Ccircle cx='64' cy='42' r='4' fill='%231d2f2e'/%3E%3Cpath d='M22 60Q50 88 78 60Z' fill='%23b83a56'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Зубастик","telephone":"+79050181412","sameAs":["https://vk.ru/zubastik_32"],"address":[{"@type":"PostalAddress","streetAddress":"Ново-Вокзальный тупик, 12","addressLocality":"Самара"},{"@type":"PostalAddress","streetAddress":"Транзитная ул., 1В","addressLocality":"посёлок Елшняги"}]}</script>
 <script>document.documentElement.classList.add('js')</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><!-- проверка «я не робот» от Cloudflare -->
 <style>
 /* Цвета: меняются здесь */
 :root{--green:#46a83c;--green-d:#2f7d2b;--purple:#6b3fa0;--sun:#ffc43d;--sky:#e8f5f3;--ink:#1d2f2e;--mut:#587070;--card:#fff;--radius:18px}
@@ -303,6 +304,7 @@ details p{margin:10px 0 0;color:var(--mut);font-size:15px}
         <div><label for="w">Кто пойдёт на приём</label><select id="w" name="who"><option>Ребёнок</option><option>Взрослый</option></select></div>
         <div><label for="c">Комментарий</label><textarea id="c" name="comment"></textarea></div>
         <label class="agree"><input type="checkbox" required> Согласен на обработку персональных данных (текст согласия подставит клиника)</label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGwXClYeKTV_EH_n"></div><!-- сюда вставь публичный sitekey из Cloudflare Turnstile -->
         <button class="btn" type="submit">Отправить заявку</button>
         <div id="ok">Спасибо! Заявка отправлена. Это концепт сайта: заявки приходят в тестовый чат разработчика.</div>
         <div id="err">Не получилось отправить заявку. Позвоните нам: +7 (905) 018-14-12 или +7 (908) 404-88-44.</div>
@@ -331,11 +333,12 @@ document.getElementById('form').addEventListener('submit',async function(e){
   const d=Object.fromEntries(new FormData(f));
   try{
     const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:d.name,phone:d.phone,branch:d.branch,who:d.who,comment:d.comment,website:d.website})});
+      body:JSON.stringify({name:d.name,phone:d.phone,branch:d.branch,who:d.who,comment:d.comment,website:d.website,token:d['cf-turnstile-response']})});
     if(!r.ok)throw new Error('HTTP '+r.status);
     ok.style.display='block';f.reset();goal('lead');
   }catch(err){er.style.display='block';}
   btn.disabled=false;btn.textContent=label;
+  if(window.turnstile)turnstile.reset(); // токен одноразовый: после отправки нужен новый
 });
 // Цели для Яндекс Метрики. Чтобы включить: вставь код счётчика в <head> и задай window.YM_ID=номер счётчика
 function goal(n){try{if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',n);}catch(e){}}
